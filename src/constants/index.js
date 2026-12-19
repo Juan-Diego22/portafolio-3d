@@ -1,7 +1,14 @@
 import {
   backend,
   creator,
+  astro,
+  django,
+  flask,
+  githubactions,
   mobile,
+  mysql,
+  postgresql,
+  python,
   web,
   css,
   git,
@@ -67,8 +74,36 @@ const technologies = [
     icon: reactjs,
   },
   {
+    name: "Astro",
+    icon: astro,
+  },
+  {
+    name: "Python",
+    icon: python,
+  },
+  {
+    name: "Django",
+    icon: django,
+  },
+  {
+    name: "Flask",
+    icon: flask,
+  },
+  {
+    name: "MySQL",
+    icon: mysql,
+  },
+  {
+    name: "PostgreSQL",
+    icon: postgresql,
+  },
+  {
     name: "Git",
     icon: git,
+  },
+  {
+    name: "GitHub Actions",
+    icon: githubactions,
   },
 ];
 

@@ -16,6 +16,7 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleChange = (e) => {
     const { target } = e;
@@ -27,41 +28,42 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setSubmitStatus(null);
 
-    emailjs
-      .send(
+    try {
+      await emailjs.send(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
           from_name: form.name,
-          to_name: "JavaScript Mastery",
+          to_name: "Juan Diego Lopez",
           from_email: form.email,
-          to_email: "sujata@jsmastery.pro",
+          to_email: "lopezc222@hotmail.com",
           message: form.message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Gracias. Me pondré en contacto contigo lo antes posible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-
-          alert("Ocurrió un error. Inténtalo de nuevo.");
-        }
       );
+      setForm({
+        name: "",
+        email: "",
+        message: "",
+      });
+      setSubmitStatus({
+        type: "success",
+        message: "Mensaje enviado correctamente. Gracias por contactarme.",
+      });
+    } catch (error) {
+      console.error(error);
+      setSubmitStatus({
+        type: "error",
+        message: "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -160,6 +162,16 @@ const Contact = () => {
           >
             {loading ? "Enviando..." : "Enviar"}
           </button>
+          {submitStatus && (
+            <p
+              role={submitStatus.type === "error" ? "alert" : "status"}
+              className={`text-sm ${
+                submitStatus.type === "success" ? "text-accent" : "text-red-300"
+              }`}
+            >
+              {submitStatus.message}
+            </p>
+          )}
         </form>
       </motion.div>
 

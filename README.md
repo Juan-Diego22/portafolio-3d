@@ -38,10 +38,11 @@ Agrega la hoja de vida como `public/Hoja-de-vida.pdf`; Vite la servirá en `/Hoj
 
 ## EmailJS
 
-La lógica existente está en `src/components/Contact.jsx`. Allí se leen estas variables:
+La lógica de envío está en `src/components/Contact.jsx`. Copia `.env.example`
+como `.env` y configura allí estas variables:
 
 - `VITE_APP_EMAILJS_SERVICE_ID`
 - `VITE_APP_EMAILJS_TEMPLATE_ID`
 - `VITE_APP_EMAILJS_PUBLIC_KEY`
 
-El archivo `.env` local contiene nombres antiguos con prefijo `REACT_APP_`, que Vite no expone. Además, el destinatario heredado sigue configurado en el payload de `Contact.jsx`; actualízalo antes de usar el formulario. No publiques los valores de las credenciales.
+`.env` está excluido de Git. No publiques los valores de las credenciales.
