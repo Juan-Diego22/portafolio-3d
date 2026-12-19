@@ -1,71 +1,57 @@
 import {
-  mobile,
   backend,
   creator,
+  mobile,
   web,
-  javascript,
-  typescript,
-  html,
   css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
   git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
+  html,
+  javascript,
+  reactjs,
+  typescript,
 } from "../assets";
 
 export const navLinks = [
   {
     id: "about",
-    title: "About",
+    title: "Sobre mí",
   },
   {
-    id: "work",
-    title: "Work",
+    id: "projects",
+    title: "Proyectos",
   },
   {
     id: "contact",
-    title: "Contact",
+    title: "Contacto",
   },
 ];
 
 const services = [
   {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "React Native Developer",
-    icon: mobile,
-  },
-  {
-    title: "Backend Developer",
+    title: "Backend",
     icon: backend,
   },
   {
-    title: "Content Creator",
+    title: "Frontend",
+    icon: web,
+  },
+  {
+    title: "Integraciones y automatización",
     icon: creator,
+  },
+  {
+    title: "Calidad de código",
+    icon: mobile,
   },
 ];
 
 const technologies = [
   {
-    name: "HTML 5",
+    name: "HTML",
     icon: html,
   },
   {
-    name: "CSS 3",
+    name: "CSS",
     icon: css,
   },
   {
@@ -77,189 +63,84 @@ const technologies = [
     icon: typescript,
   },
   {
-    name: "React JS",
+    name: "React",
     icon: reactjs,
   },
   {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
+    name: "Git",
     icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
   },
 ];
 
 const experiences = [
   {
-    title: "React.js Developer",
-    company_name: "Starbucks",
-    icon: starbucks,
-    iconBg: "#383E56",
-    date: "March 2020 - April 2021",
+    title: "Practicante de desarrollo",
+    company_name: "Cidenet",
+    icon: backend,
+    iconBg: "#1b2541",
+    date: "Marzo – septiembre de 2026",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Participación en proyectos de backend y frontend.",
+      "Trabajo con metodologías ágiles y BMAD-METHOD.",
+      "Integración de agentes de inteligencia artificial y MCP.",
+      "Control de calidad de código con ESLint y SonarQube.",
+      "Creación y mantenimiento de pipelines con GitHub Actions.",
     ],
   },
   {
-    title: "React Native Developer",
-    company_name: "Tesla",
-    icon: tesla,
-    iconBg: "#E6DEDD",
-    date: "Jan 2021 - Feb 2022",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-  {
-    title: "Web Developer",
-    company_name: "Shopify",
-    icon: shopify,
-    iconBg: "#383E56",
-    date: "Jan 2022 - Jan 2023",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-  {
-    title: "Full stack Developer",
-    company_name: "Meta",
-    icon: meta,
-    iconBg: "#E6DEDD",
-    date: "Jan 2023 - Present",
-    points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
-    ],
-  },
-];
-
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Rick does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
+    title: "Técnico Asistente en Desarrollo de Software",
+    company_name: "Politécnico de Colombia",
+    icon: web,
+    iconBg: "#1b2541",
+    date: "Febrero de 2025 – diciembre de 2026",
+    points: [],
   },
 ];
 
 const projects = [
   {
-    name: "Car Rent",
+    name: "Samuelé Repostería",
     description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: carrent,
-    source_code_link: "https://github.com/",
+      "Catálogo público de pasteles y postres con un panel privado donde la administradora publica, edita y retira sus trabajos. Primera fase en producción.",
+    tags: ["Astro", "TypeScript", "Cloudflare Workers", "D1", "R2"],
+    image: "/projects/samuele-reposteria.png",
+    source_code_link: "https://github.com/Juan-Diego22/SamuelE",
+    demo_link: "https://samuele-reposteria.samuele-re.workers.dev/",
+    featured: true,
   },
   {
-    name: "Job IT",
+    name: "Dreamer Translator",
     description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: jobit,
-    source_code_link: "https://github.com/",
+      "Aplicación de traducción con React y Vite, usando la API de MyMemory.",
+    tags: ["React", "Vite"],
+    image: "/projects/dreamer-translator.png",
+    source_code_link: "https://github.com/Juan-Diego22/Dreamer",
+    demo_link: "https://dreamer-seven.vercel.app/",
   },
   {
-    name: "Trip Guide",
+    name: "Portafolio Terminal",
     description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "supabase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: tripguide,
-    source_code_link: "https://github.com/",
+      "Sitio que simula una terminal de comandos con estética Matrix.",
+    tags: ["React"],
+    image: "/projects/portafolio-terminal.png",
+    source_code_link: "https://github.com/Juan-Diego22/Portafolio-Terminal",
+    demo_link: "https://portafolio-terminal2203.vercel.app/",
+  },
+  {
+    name: "Clon de Netflix",
+    description: "Aplicación tipo streaming con Django y MySQL.",
+    tags: ["Django", "MySQL"],
+    image: "/projects/clon-netflix.png",
+    source_code_link: "https://github.com/Juan-Diego22/NetflixDjango",
+  },
+  {
+    name: "Hotel Eterna Primavera",
+    description: "Web estática y responsive para un hotel ficticio.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    image: "/projects/hotel-eterna-primavera.png",
+    source_code_link: "https://github.com/Juan-Diego22/SitioWeb-hotel",
+    demo_link: "https://juan-diego22.github.io/SitioWeb-hotel/",
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { services, technologies, experiences, projects };

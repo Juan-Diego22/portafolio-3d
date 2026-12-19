@@ -11,7 +11,7 @@ const ServiceCard = ({ index, title, icon }) => (
   <Tilt className='xs:w-[250px] w-full'>
     <motion.div
       variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
+      className='w-full bg-gradient-to-r from-accent to-secondary p-[1px] rounded-[20px] shadow-card'
     >
       <div
         options={{
@@ -23,7 +23,7 @@ const ServiceCard = ({ index, title, icon }) => (
       >
         <img
           src={icon}
-          alt='web-development'
+          alt={title}
           className='w-16 h-16 object-contain'
         />
 
@@ -39,19 +39,30 @@ const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
+        <p className={styles.sectionSubText}>Perfil profesional</p>
+        <h2 className={styles.sectionHeadText}>Sobre mí</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm a skilled software developer with experience in TypeScript and
-        JavaScript, and expertise in frameworks like React, Node.js, and
-        Three.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to bring your ideas to life!
+        Técnico Asistente en Desarrollo de Software con experiencia como
+        practicante en proyectos reales de backend y frontend, bajo metodologías
+        ágiles y de desarrollo guiado por especificaciones (BMAD-METHOD,
+        Spec-Driven Development). Manejo React, Python (Django, Flask), MySQL y
+        PostgreSQL.
+      </motion.p>
+
+      <motion.p
+        variants={fadeIn("", "", 0.2, 1)}
+        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
+      >
+        He integrado agentes de inteligencia artificial y el Model Context
+        Protocol (MCP) en flujos de trabajo, y he trabajado con arquitecturas de
+        microservicios, control de calidad de código (ESLint, SonarQube) e
+        integración continua con GitHub Actions. Busco crear soluciones
+        escalables, bien documentadas y alineadas con los objetivos del negocio.
       </motion.p>
 
       <div className='mt-20 flex flex-wrap gap-10'>

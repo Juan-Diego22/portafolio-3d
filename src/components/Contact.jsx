@@ -47,7 +47,7 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
+          alert("Gracias. Me pondré en contacto contigo lo antes posible.");
 
           setForm({
             name: "",
@@ -59,7 +59,7 @@ const Contact = () => {
           setLoading(false);
           console.error(error);
 
-          alert("Ahh, something went wrong. Please try again.");
+          alert("Ocurrió un error. Inténtalo de nuevo.");
         }
       );
   };
@@ -72,8 +72,46 @@ const Contact = () => {
         variants={slideIn("left", "tween", 0.2, 1)}
         className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
       >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
+        <p className={styles.sectionSubText}>Contacto</p>
+        <h3 className={styles.sectionHeadText}>Ponte en contacto</h3>
+
+        <div className='mt-6 flex flex-col gap-3 text-secondary'>
+          <a href='mailto:lopezc222@hotmail.com' className='hover:text-white'>
+            Correo: lopezc222@hotmail.com
+          </a>
+          <a
+            href='https://wa.me/573165441337'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='hover:text-white'
+          >
+            WhatsApp
+          </a>
+          <a
+            href='https://www.linkedin.com/in/juan-diego-lopez-carvajal-5079462bb/'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='hover:text-white'
+          >
+            LinkedIn
+          </a>
+          <a
+            href='https://github.com/Juan-Diego22'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='hover:text-white'
+          >
+            GitHub
+          </a>
+        </div>
+
+        <a
+          href='/Hoja-de-vida.pdf'
+          download
+          className='mt-6 inline-block w-fit rounded-xl bg-accent px-6 py-3 font-bold text-primary'
+        >
+          Descargar hoja de vida
+        </a>
 
         <form
           ref={formRef}
@@ -81,44 +119,46 @@ const Contact = () => {
           className='mt-12 flex flex-col gap-8'
         >
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
+            <span className='text-white font-medium mb-4'>Nombre</span>
             <input
               type='text'
               name='name'
               value={form.name}
               onChange={handleChange}
-              placeholder="What's your good name?"
+              placeholder='Escribe tu nombre'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
+            <span className='text-white font-medium mb-4'>
+              Correo electrónico
+            </span>
             <input
               type='email'
               name='email'
               value={form.email}
               onChange={handleChange}
-              placeholder="What's your web address?"
+              placeholder='Escribe tu correo electrónico'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
+            <span className='text-white font-medium mb-4'>Mensaje</span>
             <textarea
               rows={7}
               name='message'
               value={form.message}
               onChange={handleChange}
-              placeholder='What you want to say?'
+              placeholder='Escribe tu mensaje'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
 
           <button
             type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
+            className='bg-accent py-3 px-8 rounded-xl outline-none w-fit text-primary font-bold shadow-md shadow-primary'
           >
-            {loading ? "Sending..." : "Send"}
+            {loading ? "Enviando..." : "Enviar"}
           </button>
         </form>
       </motion.div>

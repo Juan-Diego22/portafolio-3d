@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title description">
+  <title id="title">Captura pendiente</title>
+  <desc id="description">Marcador temporal para la captura de un proyecto.</desc>
+  <rect width="960" height="600" fill="#08090d"/>
+  <rect x="28" y="28" width="904" height="544" rx="24" fill="#171a21" stroke="#ffb454" stroke-width="4"/>
+  <path d="M408 240h144v120H408z" fill="none" stroke="#9fb0ff" stroke-width="12"/>
+  <circle cx="450" cy="278" r="12" fill="#ffb454"/>
+  <path d="m418 340 48-48 34 34 22-22 20 20" fill="none" stroke="#9fb0ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="420" fill="#eaf0ff" font-family="Arial, sans-serif" font-size="32" text-anchor="middle">Captura pendiente</text>
+</svg>

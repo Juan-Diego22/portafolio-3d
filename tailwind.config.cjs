@@ -5,21 +5,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        primary: "#08090d",
+        secondary: "#9fb0ff",
+        accent: "#ffb454",
+        tertiary: "#171a21",
+        "black-100": "#11141b",
+        "black-200": "#08090d",
+        "white-100": "#eaf0ff",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        card: "0px 35px 120px -15px #080f20",
       },
       screens: {
         xs: "450px",
       },
       backgroundImage: {
-        "hero-pattern": "url('/src/assets/herobg.png')",
+        "hero-night":
+          "radial-gradient(ellipse at 50% 82%, rgba(255, 180, 84, 0.14) 0%, transparent 65%)",
       },
     },
   },
