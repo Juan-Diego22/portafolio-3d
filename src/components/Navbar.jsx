@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import { styles } from "../styles";
 import { navLinks } from "../constants";
-import { menu, close } from "../assets";
+import { menu, close, juanDiegoAvatar } from "../assets";
 
 const Navbar = ({ onNavigateToProjects }) => {
   const [active, setActive] = useState("");
@@ -42,9 +42,11 @@ const Navbar = ({ onNavigateToProjects }) => {
             window.scrollTo(0, 0);
           }}
         >
-          <span className='flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-bold text-primary'>
-            JD
-          </span>
+          <img
+            src={juanDiegoAvatar}
+            alt='Foto de Juan Diego López'
+            className='h-9 w-9 rounded-full border-2 border-accent/80 bg-tertiary object-cover ring-1 ring-white/20 shadow-[0_0_14px_rgba(125,211,252,0.28)]'
+          />
           <p className='text-white text-[18px] font-bold cursor-pointer'>
             Juan Diego Lopez
           </p>

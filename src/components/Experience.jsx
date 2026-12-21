@@ -13,6 +13,10 @@ import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 
 const ExperienceCard = ({ experience }) => {
+  const hasStyledLogo =
+    experience.company_name === "Cidenet" ||
+    experience.company_name === "Politécnico de Colombia";
+
   return (
     <VerticalTimelineElement
       contentStyle={{
@@ -21,13 +25,23 @@ const ExperienceCard = ({ experience }) => {
       }}
       contentArrowStyle={{ borderRight: "7px solid  #232631" }}
       date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
+      iconStyle={{
+        background: experience.iconBg,
+        ...(hasStyledLogo && {
+          border: "2px solid #7dd3fc",
+          boxShadow: "0 0 16px rgba(125, 211, 252, 0.35)",
+        }),
+      }}
       icon={
         <div className='flex justify-center items-center w-full h-full'>
           <img
             src={experience.icon}
             alt={experience.company_name}
-            className='w-[60%] h-[60%] object-contain'
+            className={`${
+              hasStyledLogo
+                ? "w-[76%] h-[76%] rounded-full border border-sky-200 bg-white p-1"
+                : "w-[60%] h-[60%]"
+            } object-contain`}
           />
         </div>
       }

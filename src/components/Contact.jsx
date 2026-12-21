@@ -1,14 +1,39 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
+import { ServiceNetwork } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 
+const CONTACT_LINKS = [
+  {
+    label: "Correo",
+    href: "mailto:lopezc222@hotmail.com",
+    ariaLabel: "Enviar correo a lopezc222@hotmail.com",
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/573165441337",
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/juan-diego-lopez-carvajal-5079462bb/",
+    external: true,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/Juan-Diego22",
+    external: true,
+  },
+];
+
 const Contact = () => {
   const formRef = useRef();
+  const networkRef = useRef(null);
+  const [networkVisible, setNetworkVisible] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -17,6 +42,22 @@ const Contact = () => {
 
   const [loading, setLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+
+  useEffect(() => {
+    const network = networkRef.current;
+    if (!network) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      setNetworkVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setNetworkVisible(entry.isIntersecting),
+      { rootMargin: "120px" }
+    );
+    observer.observe(network);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChange = (e) => {
     const { target } = e;
@@ -67,50 +108,33 @@ const Contact = () => {
   };
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
+    <div className='grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2'>
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
+        className='flex h-full flex-col rounded-2xl border border-white/10 bg-primary/75 p-6 shadow-xl shadow-black/20 backdrop-blur-sm sm:p-8'
       >
         <p className={styles.sectionSubText}>Contacto</p>
         <h3 className={styles.sectionHeadText}>Ponte en contacto</h3>
 
-        <div className='mt-6 flex flex-col gap-3 text-secondary'>
-          <a href='mailto:lopezc222@hotmail.com' className='hover:text-white'>
-            Correo: lopezc222@hotmail.com
-          </a>
-          <a
-            href='https://wa.me/573165441337'
-            target='_blank'
-            rel='noopener noreferrer'
-            className='hover:text-white'
-          >
-            WhatsApp
-          </a>
-          <a
-            href='https://www.linkedin.com/in/juan-diego-lopez-carvajal-5079462bb/'
-            target='_blank'
-            rel='noopener noreferrer'
-            className='hover:text-white'
-          >
-            LinkedIn
-          </a>
-          <a
-            href='https://github.com/Juan-Diego22'
-            target='_blank'
-            rel='noopener noreferrer'
-            className='hover:text-white'
-          >
-            GitHub
-          </a>
+        <div className='mt-6 grid grid-cols-4 gap-2'>
+          {CONTACT_LINKS.map(({ label, href, external, ariaLabel }) => (
+            <a
+              key={label}
+              href={href}
+              aria-label={ariaLabel ?? label}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              className='flex min-h-10 items-center justify-center rounded-lg border border-white/15 bg-tertiary/70 px-1 text-center text-[11px] font-medium text-secondary transition-colors hover:border-accent/70 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2 sm:text-xs'
+            >
+              {label}
+            </a>
+          ))}
         </div>
 
         <a
           href='/Hoja-de-vida.pdf'
           download
-          className='mt-6 inline-block w-fit rounded-xl bg-accent px-6 py-3 font-bold text-primary'
+          className='mt-3 inline-flex w-fit items-center rounded-lg bg-accent px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
         >
           Descargar hoja de vida
         </a>
@@ -118,21 +142,21 @@ const Contact = () => {
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
+          className='mt-8 flex flex-1 flex-col gap-5'
         >
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Nombre</span>
+            <span className='mb-2 font-medium text-white'>Nombre</span>
             <input
               type='text'
               name='name'
               value={form.name}
               onChange={handleChange}
               placeholder='Escribe tu nombre'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              className='rounded-lg border border-white/15 bg-tertiary px-5 py-3 font-medium text-white outline-none placeholder:text-secondary focus:border-accent focus:ring-1 focus:ring-accent/70'
             />
           </label>
           <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>
+            <span className='mb-2 font-medium text-white'>
               Correo electrónico
             </span>
             <input
@@ -141,24 +165,25 @@ const Contact = () => {
               value={form.email}
               onChange={handleChange}
               placeholder='Escribe tu correo electrónico'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              className='rounded-lg border border-white/15 bg-tertiary px-5 py-3 font-medium text-white outline-none placeholder:text-secondary focus:border-accent focus:ring-1 focus:ring-accent/70'
             />
           </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Mensaje</span>
+          <label className='flex flex-1 flex-col'>
+            <span className='mb-2 font-medium text-white'>Mensaje</span>
             <textarea
-              rows={7}
+              rows={5}
               name='message'
               value={form.message}
               onChange={handleChange}
               placeholder='Escribe tu mensaje'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              className='min-h-[8rem] flex-1 resize-y rounded-lg border border-white/15 bg-tertiary px-5 py-3 font-medium text-white outline-none placeholder:text-secondary focus:border-accent focus:ring-1 focus:ring-accent/70'
             />
           </label>
 
           <button
             type='submit'
-            className='bg-accent py-3 px-8 rounded-xl outline-none w-fit text-primary font-bold shadow-md shadow-primary'
+            disabled={loading}
+            className='w-fit rounded-xl bg-accent px-8 py-3 font-bold text-primary shadow-md shadow-black/20 transition-colors hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70'
           >
             {loading ? "Enviando..." : "Enviar"}
           </button>
@@ -176,10 +201,12 @@ const Contact = () => {
       </motion.div>
 
       <motion.div
+        ref={networkRef}
         variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
+        className='relative h-[280px] w-full self-stretch overflow-visible rounded-2xl border border-white/10 bg-primary/50 sm:h-[360px] lg:h-full lg:min-h-[640px]'
       >
-        <EarthCanvas />
+        <div className='pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_center,rgba(159,176,255,0.08),transparent_68%)]' />
+        <ServiceNetwork isVisible={networkVisible} />
       </motion.div>
     </div>
   );

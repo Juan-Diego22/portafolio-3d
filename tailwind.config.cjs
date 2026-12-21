@@ -7,7 +7,7 @@ module.exports = {
       colors: {
         primary: "#08090d",
         secondary: "#9fb0ff",
-        accent: "#ffb454",
+        accent: "#7dd3fc",
         tertiary: "#171a21",
         "black-100": "#11141b",
         "black-200": "#08090d",
@@ -21,7 +21,7 @@ module.exports = {
       },
       backgroundImage: {
         "hero-night":
-          "radial-gradient(ellipse at 50% 82%, rgba(255, 180, 84, 0.14) 0%, transparent 65%)",
+          "radial-gradient(ellipse at 50% 82%, rgba(125, 211, 252, 0.14) 0%, transparent 65%)",
       },
     },
   },

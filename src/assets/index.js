@@ -5,6 +5,9 @@ import web from "./web.png";
 import github from "./github.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
+import cidenet from "./company/cidenet.png";
+import politecnico from "./company/politecnico-de-colombia.png";
+import juanDiegoAvatar from "./juan-diego-avatar.jpg";
 
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
@@ -35,6 +38,9 @@ export {
   github,
   menu,
   close,
+  cidenet,
+  politecnico,
+  juanDiegoAvatar,
   astro,
   css,
   django,

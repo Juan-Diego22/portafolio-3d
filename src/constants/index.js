@@ -1,5 +1,6 @@
 import {
   backend,
+  cidenet,
   creator,
   astro,
   django,
@@ -7,6 +8,7 @@ import {
   githubactions,
   mobile,
   mysql,
+  politecnico,
   postgresql,
   python,
   web,
@@ -111,7 +113,7 @@ const experiences = [
   {
     title: "Practicante de desarrollo",
     company_name: "Cidenet",
-    icon: backend,
+    icon: cidenet,
     iconBg: "#1b2541",
     date: "Marzo – septiembre de 2026",
     points: [
@@ -125,7 +127,7 @@ const experiences = [
   {
     title: "Técnico Asistente en Desarrollo de Software",
     company_name: "Politécnico de Colombia",
-    icon: web,
+    icon: politecnico,
     iconBg: "#1b2541",
     date: "Febrero de 2025 – diciembre de 2026",
     points: [],
