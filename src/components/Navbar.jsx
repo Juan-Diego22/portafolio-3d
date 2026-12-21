@@ -5,7 +5,7 @@ import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { menu, close } from "../assets";
 
-const Navbar = () => {
+const Navbar = ({ onNavigateToProjects }) => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,7 +57,13 @@ const Navbar = () => {
               className={`${
                 active === nav.title ? "text-white" : "text-secondary"
               } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
+              onClick={(event) => {
+                setActive(nav.title);
+                if (nav.id === "projects") {
+                  event.preventDefault();
+                  onNavigateToProjects();
+                }
+              }}
             >
               <a href={`#${nav.id}`}>{nav.title}</a>
             </li>
@@ -84,9 +90,13 @@ const Navbar = () => {
                   className={`font-poppins font-medium cursor-pointer text-[16px] ${
                     active === nav.title ? "text-white" : "text-secondary"
                   }`}
-                  onClick={() => {
+                  onClick={(event) => {
                     setToggle(!toggle);
                     setActive(nav.title);
+                    if (nav.id === "projects") {
+                      event.preventDefault();
+                      onNavigateToProjects();
+                    }
                   }}
                 >
                   <a href={`#${nav.id}`}>{nav.title}</a>

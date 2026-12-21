@@ -19,6 +19,245 @@
   display: block;
 }
 
+.computer-canvas,
+.computer-canvas canvas {
+  touch-action: pan-y;
+}
+
+.computer-canvas canvas {
+  transition: filter 180ms ease-out;
+}
+
+.computer-canvas-hovered canvas {
+  cursor: pointer;
+  filter: drop-shadow(0 0 14px rgba(255, 180, 84, 0.42));
+}
+
+.computer-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(0 at 50% 55%);
+  background:
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(255, 180, 84, 0.2),
+      transparent 22%
+    ),
+    radial-gradient(circle at 50% 55%, rgba(159, 176, 255, 0.1), transparent 48%),
+    rgba(5, 7, 12, 0.985);
+}
+
+.computer-portal--entering {
+  animation: computer-portal-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.computer-portal--sealed {
+  opacity: 1;
+  clip-path: circle(150vmax at 50% 55%);
+}
+
+.computer-portal--reduced {
+  opacity: 1;
+  clip-path: circle(150vmax at 50% 55%);
+}
+
+.computer-portal--reduced .computer-portal__rings,
+.computer-portal--reduced .computer-portal__content,
+.computer-portal--reduced .computer-portal__status::before,
+.computer-portal--reduced .computer-portal__progress span {
+  animation: none;
+}
+
+.computer-portal--reduced .computer-portal__progress span {
+  transform: scaleX(1);
+}
+
+.computer-portal--revealing {
+  opacity: 1;
+  clip-path: circle(150vmax at 50% 55%);
+  animation: computer-portal-reveal 850ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.computer-portal__scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(159, 176, 255, 0.12) 0,
+    rgba(159, 176, 255, 0.12) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+.computer-portal__rings {
+  position: absolute;
+  width: min(78vmin, 680px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 180, 84, 0.5);
+  border-radius: 50%;
+  box-shadow:
+    0 0 36px rgba(255, 180, 84, 0.16),
+    inset 0 0 36px rgba(159, 176, 255, 0.08);
+  animation: computer-portal-rotate 18s linear infinite;
+}
+
+.computer-portal__rings::before,
+.computer-portal__rings::after {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(159, 176, 255, 0.24);
+  border-radius: 50%;
+  content: "";
+}
+
+.computer-portal__rings::after {
+  inset: 19%;
+  border-color: rgba(255, 180, 84, 0.3);
+}
+
+.computer-portal__content {
+  position: relative;
+  width: min(90vw, 620px);
+  padding: 2rem;
+  text-align: center;
+  animation: computer-portal-copy-in 450ms 180ms both;
+}
+
+.computer-portal__status,
+.computer-portal__stack {
+  color: #ffb454;
+  font-family: monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+
+.computer-portal__status::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.65rem;
+  border-radius: 50%;
+  background: #ffb454;
+  box-shadow: 0 0 12px #ffb454;
+  content: "";
+  animation: computer-portal-blink 900ms ease-in-out infinite alternate;
+}
+
+.computer-portal__content h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.computer-portal__content p {
+  margin-top: 0.8rem;
+  color: #c3c8d4;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.computer-portal__progress {
+  width: min(280px, 72vw);
+  height: 2px;
+  margin: 2rem auto 1rem;
+  overflow: hidden;
+  background: rgba(159, 176, 255, 0.18);
+}
+
+.computer-portal__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #ffb454, #9fb0ff);
+  box-shadow: 0 0 12px rgba(255, 180, 84, 0.7);
+  animation: computer-portal-load 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.computer-portal__stack {
+  color: #9fb0ff;
+  font-size: 0.62rem;
+}
+
+.computer-portal__stack i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 0.5rem 2px;
+  border-radius: 50%;
+  background: #ffb454;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes computer-portal-enter {
+  0% {
+    opacity: 0;
+    clip-path: circle(0 at 50% 55%);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150vmax at 50% 55%);
+  }
+}
+
+@keyframes computer-portal-reveal {
+  0% {
+    opacity: 1;
+    clip-path: circle(150vmax at 50% 55%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: circle(0 at 50% 55%);
+  }
+}
+
+@keyframes computer-portal-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes computer-portal-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes computer-portal-blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes computer-portal-load {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .black-gradient {
   background: #08090d; /* fallback for old browsers */
   background: -webkit-linear-gradient(
